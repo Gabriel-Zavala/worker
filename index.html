@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi PWA Básica</title>
+    
+</head>
+<body>
+    <h1>¡Hola Service Worker!</h1>
+    <p>Este texto se cargará en línea o desde la caché.</p>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Registra el Service Worker, indicando la ruta a sw.js
+                navigator.serviceWorker.register('/sw.js')
+                .then(registration => {
+                    // Registro exitoso
+                    console.log('Service Worker registrado con éxito en el scope:', registration.scope);
+                })
+                .catch(error => {
+                    // Fallo en el registro
+                    console.log('Fallo al registrar el Service Worker:', error);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
